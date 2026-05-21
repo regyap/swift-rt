@@ -1,0 +1,27 @@
+#(title)
+
+h1 #(title)
+p #(message)
+
+h2 Users
+ul
+  #if(users)
+    #for(user in users)
+      li #(user.displayName) (@(user.username))
+    #endfor
+  #else
+    li No users yet.
+  #endif
+
+h2 WebSocket
+p Open your browser console and connect to the WebSocket at <code>ws://localhost:8080/ws</code>.
+
+script
+  let ws = new WebSocket("ws://" + window.location.host + "/ws")
+  ws.onopen = () => console.log("WebSocket opened")
+  ws.onmessage = event => {
+    const log = document.createElement("div")
+    log.textContent = "WS message: " + event.data
+    document.body.appendChild(log)
+  }
+  ws.onclose = () => console.log("WebSocket closed")
